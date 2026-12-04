@@ -1,4 +1,5 @@
 import type {
+  SetupStatus,
   AppInfo,
   Brand,
   FootageItem,
@@ -110,6 +111,9 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ tool, arguments: args }),
     }),
+  getSetupStatus: () => requestJson<SetupStatus>("/api/setup/status"),
+  runSetup: (consent: { engine?: boolean } = {}) =>
+    requestJson<SetupStatus>("/api/setup/run", { method: "POST", body: JSON.stringify({ consent }) }),
   installMcpClient: (client: string) =>
     requestJson<McpInstallResult>("/api/mcp/install", {
       method: "POST",
@@ -134,7 +138,7 @@ export const api = {
     ),
 
   getReleases: () => requestJson<ReleasesPayload>("/api/releases"),
-  checkUpdates: () => requestJson<{ updateAvailable: boolean; currentVersion: string; latestVersion: string; releaseUrl?: string }>("/api/updates/check"),
+  checkUpdates: () => requestJson<{ updateAvailable: boolean; currentVersion: string; latestVersion: string; releaseUrl?: string; downloadUrl?: string; hasInstallerForThisPlatform?: boolean }>("/api/updates/check"),
   getTelemetryConfig: () => requestJson<{ sentryConfigured: boolean; posthogConfigured: boolean; sentryDsn?: string; posthogPublicKey?: string; posthogHost?: string }>("/api/telemetry/config"),
   getDiagnostics: () => requestJson<Array<{ at: string; kind: string; message?: string }>>("/api/telemetry/diagnostics"),
 
